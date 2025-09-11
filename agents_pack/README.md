@@ -29,6 +29,21 @@ Regenerate agents:
 Run the local guard in strict mode:
   pwsh -File tools\agents_guard.ps1 --strict
 
+## Usage on Linux/macOS
+Install PowerShell manually if not preinstalled:
+
+- Ubuntu/Debian (if apt works):
+  sudo apt-get update && sudo apt-get install -y powershell
+- Or portable install:
+  wget https://github.com/PowerShell/PowerShell/releases/download/v7.4.5/powershell-7.4.5-linux-x64.tar.gz
+  mkdir ~/powershell
+  tar -xvf ./powershell-7.4.5-linux-x64.tar.gz -C ~/powershell
+  ~/powershell/pwsh --version
+
+Then run:
+  pwsh -File tools/generate_agents.ps1
+  pwsh -File tools/agents_guard.ps1 --strict
+
 The CI workflow .github/workflows/agents_guard.yml will auto-regenerate and fail the build if any drift is detected.
 
 ## Edit Policy
