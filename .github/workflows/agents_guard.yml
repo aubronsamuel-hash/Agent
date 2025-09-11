@@ -1,0 +1,22 @@
+name: agents-guard
+on:
+  push:
+  pull_request:
+
+jobs:
+  guard:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PowerShell
+        uses: PowerShell/PowerShell@v1
+        with:
+          version: '7.4.x'
+
+      - name: Run guard in strict mode
+        shell: pwsh
+        run: |
+          pwsh -File agents_pack\tools\generate_agents.ps1
+          pwsh -File agents_pack\tools\agents_guard.ps1 --strict
