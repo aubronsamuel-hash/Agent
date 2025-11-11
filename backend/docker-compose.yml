@@ -1,0 +1,28 @@
+version: '3.9'
+
+services:
+  db:
+    image: postgres:16
+    restart: always
+    environment:
+      POSTGRES_USER: pulsr
+      POSTGRES_PASSWORD: pulsr
+      POSTGRES_DB: pulsr_pro
+    ports:
+      - '5432:5432'
+    volumes:
+      - pulsr_pro_db_data:/var/lib/postgresql/data
+  api:
+    build: .
+    command: npm run start:prod
+    ports:
+      - '4000:4000'
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgresql://pulsr:pulsr@db:5432/pulsr_pro
+    volumes:
+      - ./:/usr/src/app
+
+volumes:
+  pulsr_pro_db_data:
